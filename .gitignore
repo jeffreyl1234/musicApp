@@ -6,3 +6,7 @@ dist/
 *.log
 coverage/
 .vite/
+
+# Compiled artifacts that tsc may emit into src/ in workspace packages
+packages/shared/src/**/*.js
+packages/shared/src/**/*.d.ts
