@@ -59,3 +59,13 @@ GET  /api/playlists/history        — user's saved playlists from MongoDB
 ## TypeScript Config
 
 Both workspaces use strict mode. Shared types (e.g., `Playlist`, `Track`, `User`) should live in `apps/backend/src/types/` and be imported by the frontend via a future `packages/shared` workspace — do not duplicate type definitions.
+
+## Anti-Bloat Rules
+
+1. **Implement only the requested milestone.** Do not add features, polish, or prep work for a later phase unless explicitly asked.
+2. **Before coding, list the minimum files to touch.** State this list out loud before writing a single line.
+3. **If touching more than 8 files, justify why.** More than 8 files for a single task is a signal the scope has drifted — stop and confirm.
+4. **No nice-to-have features unless explicitly approved.** Loading states, animations, error toasts, logging helpers — none of it unless the user asks.
+5. **No large abstractions until a pattern appears at least twice.** Don't extract a helper, hook, or base class speculatively.
+6. **Prefer small, reviewable changes.** A 50-line diff that does one thing is better than a 300-line diff that does three.
+7. **After coding, summarize diff size and whether scope stayed contained.** End every implementation turn with: files changed, lines added/removed, and one sentence on whether scope was respected.
