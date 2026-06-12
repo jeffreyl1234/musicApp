@@ -27,15 +27,16 @@ Last updated: 2026-06-09
 
 - [x] Anti-Bloat Rules added to `CLAUDE.md` — before each milestone: list files to touch, cap at 8, no speculative features or abstractions, end each turn with a diff summary
 
-## Phase 2 — Authentication (Next)
+## Phase 2 — Authentication (Complete ✓ verified locally 2026-06-11)
 
-- [ ] Install dependencies (`npm install`)
-- [ ] Implement `GET /auth/spotify/login` — PKCE flow, Spotify redirect
-- [ ] Implement `GET /auth/spotify/callback` — token exchange, JWT cookie
-- [ ] Implement `GET /auth/me` with `requireAuth` middleware
-- [ ] Frontend: login page, Spotify redirect button
-- [ ] Frontend: `useAuth` hook + Zustand auth slice
-- [ ] Frontend: protected route wrapper
+- [x] Implement `GET /auth/spotify/login` — PKCE `code_verifier`/`code_challenge`/`state`, Spotify redirect
+- [x] Implement `GET /auth/spotify/callback` — state validation, code exchange, User upsert, JWT cookie
+- [x] Implement `GET /auth/me` guarded by `requireAuth`
+- [x] Token refresh: `refreshAccessToken` + `getValidAccessToken` in `services/spotify.ts` (used by Phase 3+)
+- [x] Frontend: `LoginPage` with Spotify redirect button
+- [x] Frontend: `useAuthStore` (Zustand) + `useAuth` hook (calls `/me` on mount)
+- [x] Frontend: auth guard in `App.tsx` (redirects unauthenticated users to `/login`)
+- [x] Manually tested end-to-end: login → Spotify OAuth → callback → session cookie → `/me` → auth guard
 
 ## Phase 3 — Mood → Playlist
 
