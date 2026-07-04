@@ -45,3 +45,4 @@ docs/              Architecture decisions and API reference
 ```
 
 See [docs/architecture.md](docs/architecture.md) for system design.
+# musicApp
